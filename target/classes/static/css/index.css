@@ -1,0 +1,79 @@
+body {
+  background-color: #000;
+  color: #fff;
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.header {
+  text-align: center;
+  padding: 20px;
+  background-color: #000;
+  flex: 0 0 auto;
+}
+
+.category_container {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 17px;
+  padding: 2px;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+}
+.category {
+  width: 100%;
+  height: 100%;
+  min-height: 200px; /* Минимальная высота контейнера */
+  border: 2px solid #000;
+  background: #fff;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 16px; /* Внутренний отступ */
+  box-sizing: border-box;
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+  justify-content: center; /* Центрируем содержимое по вертикали */
+  align-items: center; /* Центрируем содержимое по горизонтали */
+}
+.category:hover {
+  transform: scale(1.05); /* Увеличение при наведении */
+  transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+  box-shadow: 0 0 15px rgba(255, 255, 255, 0.7); /* Усиление тени */
+}
+.category img {
+  width: 90%; /* Ширина картинки зависит от ширины контейнера */
+  height: auto; /* Высота картинки адаптируется пропорционально */
+  max-height: 80%; /* Максимальная высота картинки */
+  object-fit: cover;
+  border-radius: 8px;
+  margin-bottom: 12px; /* Отступ между картинкой и текстом */
+}
+.category h3 {
+  font-size: clamp(1.2em, 3vw, 1.6em); /* Адаптивный размер текста */
+  font-family: 'Georgia', serif;
+  padding: 8px;
+  margin: 0;
+  line-height: 1.3;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  color: #000;
+  white-space: nowrap;
+  text-align: center; /* Центрируем текст */
+  flex: 0 0 auto; /* Фиксируем высоту текста */
+}
+
+h1 {
+  font-family: 'Georgia', serif; /* Задаем семейство шрифта */
+  font-size: 2.5em; /* Размер шрифта */
+  font-weight: bold; /* Жирность шрифта */
+  color: #fff; /* Цвет текста */
+  text-align: center; /* Выравнивание текста по центру */
+  margin: 20px 0; /* Отступы сверху и снизу */
+}

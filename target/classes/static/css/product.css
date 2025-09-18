@@ -1,0 +1,101 @@
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: #E5E7EB;
+    color: #333;
+    margin: 0;
+    height: 100%;
+}
+
+.flex-container {
+    display: flex;
+    min-height: 100vh;
+}
+
+aside {
+    background-color: #000;
+    color: white;
+    width: 280px;
+    padding: 20px;
+    position: fixed;
+    height: 100vh;
+    overflow-y: auto;
+}
+
+aside h1 {
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+aside a {
+    display: block;
+    padding: 10px 15px;
+    color: #bbb;
+    font-weight: 500;
+    border-radius: 6px;
+}
+
+aside a:hover {
+    background-color: #1D2327;
+    color: white;
+}
+
+main {
+    margin-left: 280px;
+    flex: 1;
+    padding: 20px;
+    background-color: #E5E7EB;
+}
+
+header {
+    background-color: white;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    padding: 15px 20px;
+    border-radius: 8px;
+    font-weight: 600;
+}
+
+.button-primary {
+    background-color: #0056b3;
+    color: white;
+    padding: 10px 16px;
+    border-radius: 6px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.button-primary:hover {
+    background-color: #003f7f;
+}
+
+.button-update, .button-delete {
+    padding: 8px 16px;
+    border-radius: 6px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.button-update {
+    background-color: #6B7280;
+    color: white;
+}
+
+.button-update:hover {
+    background-color: #4B5563;
+    transform: translateY(-2px);
+}
+
+.button-delete {
+    background-color: #B91C1C;
+    color: white;
+}
+
+.button-delete:hover {
+    background-color: #991B1B;
+    transform: translateY(-2px);
+}

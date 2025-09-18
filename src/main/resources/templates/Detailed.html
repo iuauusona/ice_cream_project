@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Оплата</title>
+    <link rel="stylesheet" href="/css/detailed.css">
+</head>
+<body>
+
+<div class="container">
+    <div class="card">
+        <img th:src="${productImage}" th:alt="${productCategory}">
+        <h2 th:text="${productName}"></h2>
+        <p class="price" th:text="'Цена: ' + ${productPrice} + ' KGS'"></p>
+    </div>
+
+    <div class="card middle">
+        <h2><strong>Описание:</strong></h2>
+        <p th:text="${productDescriptions}"></p>
+    </div>
+
+    <div class="card">
+        <h2>QR-код для оплаты</h2>
+        <img src="/images/ExampleCode.png" alt="QR-код">
+    </div>
+</div>
+
+<footer class="footer">
+    <p>Перенаправление через: <span id="countdown">60</span> сек</p>
+    <button onclick="history.back()">Назад</button>
+</footer>
+
+<script src="/js/detailed.js"></script>
+</body>
+</html>
+<!-- jaedh-->

@@ -1,0 +1,92 @@
+/*done*/
+html, body {
+  overflow: hidden; /* Hide scrollbars */
+  height: 100%; /* Ensure the body takes up the full height of the viewport */
+  margin: 0; /* Remove default margin */
+  padding: 0; /* Remove default padding */
+}
+
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background-color: #181818;
+  color: white;
+  font-family: 'Georgia', serif;
+  flex-direction: column;
+}
+.container {
+  display: flex;
+  gap: 20px;
+  background: #1e1e1e;
+  padding: 20px;
+  border-radius: 15px;
+  box-shadow: 0 0 15px rgba(255, 255, 255, 0.1);
+}
+.card {
+  background: #252525;
+  padding: 20px;
+  border-radius: 10px;
+  text-align: center;
+  width: 300px;
+}
+.card.middle {
+  width: 400px; /* Увеличенный размер карты в середине */
+}
+img {
+  width: 100%;
+  border-radius: 10px;
+}
+.price {
+  font-size: 20px;
+  color: #ffe600;
+  margin: 10px 0;
+  background: rgba(255, 255, 255, 0.1);
+  padding: 5px 10px;
+  border-radius: 5px;
+  display: inline-block;
+}
+.timer-card {
+  background: #252525;
+  padding: 20px;
+  border-radius: 10px;
+  text-align: center;
+  width: 100%;
+  margin-top: 20px;
+}
+.timer {
+  font-size: 18px;
+  margin-top: 10px;
+  color: white;
+}
+.footer {
+  background: black;
+  color: white;
+  text-align: center;
+  padding: 15px;
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+}
+button {
+  display: inline-block;
+  margin-left: 10px;
+  padding: 8px 20px;
+  background-color: #fff;
+  color: #000;
+  border-radius: 25px;
+  text-decoration: none;
+  transition: all 0.3s ease-in-out;
+  border: 1px solid #000;
+}
+
+button:hover {
+  background-color: #000;
+  color: #fff;
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+}

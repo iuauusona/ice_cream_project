@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Products</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="/css/product.css">
+</head>
+<body>
+<div class="flex-container">
+    <aside>
+        <h1>Admin Dashboard</h1>
+        <nav>
+            <a href="categoryAdmin">Categories</a>
+            <a href="productAdmin">Products</a>
+        </nav>
+    </aside>
+
+    <main>
+        <header class="mb-6">Adding New Product</header>
+        <section class="bg-white p-6 shadow-md rounded-lg mb-8">
+            <div th:if="${errorMessage}">
+                <p style="color: red;" th:text="${errorMessage}"></p>
+            </div>
+            <form method="post" action="/productAdmin" id="productForm" class="space-y-6" enctype="multipart/form-data">
+                <input type="hidden" th:value="${keyProduct}" name="type">
+                <input type="text" id="productName" name="productName" th:value="${productName}" placeholder="Product Name" class="border p-2 w-full rounded" required>
+                <select id="productCategory" name="productCategory" class="border p-2 w-full rounded" required>
+                    <option value="" disabled selected>Select Category</option>
+                    <option th:each="category : ${uniqueCategoriesList}"
+                            th:text="${category}"
+                            th:selected="${category == categoryOfProducts}">
+                    </option>
+                </select>
+                <input type="file" id="productImageInput" name="productImage" class="border p-2 w-full rounded">
+                <input type="hidden" name="oldProductImage" th:value="${productImage}" />
+                <img th:if="${productImage}" th:src="${productImage}" id="imageProductPreview" style="max-width: 150px;" />
+                <input type="number" id="productPrice" name="productPrice" th:value="${productPrice}" placeholder="Price" class="border p-2 w-full rounded" required>
+                <textarea id="productDescription" name="productDescription" th:text="${productDescription}" placeholder="Description" class="border p-2 w-full rounded" required></textarea>
+                <button id="submit" class="button-primary">Submit</button>
+            </form>
+        </section>
+
+        <section class="bg-white p-6 shadow-md rounded-lg">
+            <h3 class="text-2xl font-semibold mb-4">All Products</h3>
+            <table id="productTable" class="w-full text-left border-collapse">
+                <thead class="table-header">
+                <tr>
+                    <th class="py-3 px-6">№</th>
+                    <th class="py-3 px-6">Product Name</th>
+                    <th class="py-3 px-6">Category</th>
+                    <th class="py-3 px-6">Image</th>
+                    <th class="py-3 px-6">Price</th>
+                    <th class="py-3 px-6">Description</th>
+                    <th class="py-3 px-6">Update</th>
+                    <th class="py-3 px-6">Delete</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="product, iterStat : ${nameOfProductList}">
+                    <td th:text="${iterStat.count}"></td>
+                    <td th:text="${product}"></td>
+                    <td th:text="${categoryOfProductList[iterStat.index]}"></td>
+                    <td>
+                        <img th:src="${imageOfProductList[iterStat.index]}" alt="Product Image" class="w-16 h-16 object-cover">
+                    </td>
+                    <td th:text="${priceList[iterStat.index]}"></td>
+                    <td th:text="${descriptionList[iterStat.index]}"></td>
+                    <td>
+                        <form method="post" action="/updateProduct">
+                            <input type="hidden" th:value="${keyListProducts[iterStat.index]}" name="updateProduct_key">
+                            <input type="submit" value="Update" class="button-update">
+                        </form>
+                    </td>
+                    <td>
+                        <form method="post" action="/deleteProduct">
+                            <input type="hidden" th:value="${keyListProducts[iterStat.index]}" name="deleteProduct_key">
+                            <input type="submit" value="Delete" class="button-delete">
+                        </form>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </section>
+    </main>
+</div>
+<script src="/js/product.js"></script>
+</body>
+</html>

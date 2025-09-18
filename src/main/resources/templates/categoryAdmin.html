@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="/css/category.css">
+</head>
+<body>
+<div class="flex-container">
+  <aside>
+    <h1>Admin Dashboard</h1>
+    <nav>
+      <a href="categoryAdmin">Categories</a>
+      <a href="productAdmin">Products</a>
+      <a href="degree">Degree Of Angle</a>
+    </nav>
+  </aside>
+
+  <main>
+    <header class="mb-6">Adding New Category</header>
+    <section class="bg-white p-6 shadow-md rounded-lg mb-8">
+      <div th:if="${errorMessage}">
+        <p style="color: red;" th:text="${errorMessage}"></p>
+      </div>
+      <form method="post" action="/categoryAdmin" id="categoryForm" enctype="multipart/form-data" class="space-y-6">
+        <input type="hidden" th:value="${keyCategory}" name="type">
+        <input type="text" id="categoryName" name="categoryName" th:value="${categoryName}" placeholder="Category Name" class="border p-2 w-full rounded" required>
+        <input type="file" id="categoryImageInput" name="categoryImage" class="border p-2 w-full rounded">
+        <input type="hidden" name="oldCategoryImage" th:value="${categoryImage}" />
+        <img th:if="${categoryImage}" th:src="${categoryImage}" id="imageCategoryPreview" style="max-width: 150px;" />
+        <button id="submit" class="button-primary">Submit</button>
+      </form>
+    </section>
+
+    <section class="bg-white p-6 shadow-md rounded-lg">
+      <h3 class="text-2xl font-semibold mb-4">All Categories</h3>
+      <table id="categoryTable" class="w-full text-left border-collapse">
+        <thead class="table-header">
+        <tr>
+          <th class="py-3 px-6">№</th>
+          <th class="py-3 px-6">Category Name</th>
+          <th class="py-3 px-6">Category Image</th>
+          <th class="py-3 px-6">Update</th>
+          <th class="py-3 px-6">Delete</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="category, iterStat : ${categoryList}">
+          <td th:text="${iterStat.count}"></td>
+          <td th:text="${category}"></td>
+          <td>
+            <img th:src="${imageOfCategoryList[iterStat.index]}" alt="Category Image" class="w-16 h-16 object-cover">
+          </td>
+          <td>
+            <form method="post" action="/updateCategory">
+              <input type="hidden" th:value="${keyListCategories[iterStat.index]}" name="updateCategory_key">
+              <input type="submit" value="Update" class="button-update">
+            </form>
+          </td>
+          <td>
+            <form method="post" action="/deleteCategory">
+              <input type="hidden" th:value="${keyListCategories[iterStat.index]}" name="deleteCategory_key">
+              <input type="submit" value="Delete" class="button-delete">
+            </form>
+          </td>
+        </tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+</div>
+<script src="/js/category.js"></script>
+</body>
+</html>

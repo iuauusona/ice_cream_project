@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Категории продуктов</title>
+  <link rel="stylesheet" href="/css/index.css">
+</head>
+<body>
+<div class="header">
+  <h1>Добро пожаловать</h1>
+</div>
+<div class="category_container">
+  <div class="category" th:each="category, iterStat : ${categoryList}" onclick="submitForm(this)">
+    <form method="get" th:action="@{/Tastes(category=${category})}" enctype="multipart/form-data">
+      <input type="hidden" name="category" th:value="${category}">
+      <img th:src="${imageOfCategoryList[iterStat.index]}" th:alt="${category}">
+      <hr>
+      <h3 th:text="${category}"></h3>
+    </form>
+  </div>
+</div>
+</body>
+<script src="/js/index.js"></script>
+</html>

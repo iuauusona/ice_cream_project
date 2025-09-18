@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Вкусы</title>
+  <link rel="stylesheet" href="/css/tastes.css">
+</head>
+<body>
+
+<div class="products_container">
+  <div class="product" th:each="product, iterStat : ${productName}" onclick="submitForm(this)">
+    <form method="get" th:action="@{/Detailed(product=${product})}">
+      <input type="hidden" name="product" th:value="${product}">
+      <img th:src="${productImage[iterStat.index]}" th:alt="${product}">
+      <h3 th:text="${product}"></h3>
+      <p th:text="${productPrice[iterStat.index]} + ' KGS'"></p>
+    </form>
+  </div>
+</div>
+
+<div class="navigation">
+  <div class="countdown">
+    Перенаправление через: <span id="timer">60</span> сек
+    <a class="back-button" href="index">Назад</a>
+  </div>
+</div>
+
+
+<script src="/js/tastes.js"></script>
+</body>
+</html>
